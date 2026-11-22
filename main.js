@@ -2,25 +2,31 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import * as bootstrap from "bootstrap";
 
-const userInput = document.querySelector("#userChoosen");
+let userInput = document.querySelector("#userChoosen");
 const citySelectForm = document.querySelector("#citySelectForm");
 const myModalAlternative = new bootstrap.Modal("#SelectModal");
 const bgImageDiv = document.querySelector("#bgImage");
 const MainDiv = document.querySelector("#MainImage");
-
+let userCity;
 const CityInfoURL = "https://geocoding-api.open-meteo.com/v1/search";
 const forecast = "https://api.open-meteo.com/v1/forecast";
 
-window.addEventListener("load", async () => {
-  myModalAlternative.show();
-});
-
 let getCityData = async function () {
-  const UserCity = userInput.value;
+  let currentCity = getCookie("currentCity");
+  if (currentCity && currentCity !== "null") {
+    userCity = currentCity;
+    userInput.value = currentCity;
+  } else {
+    userCity = userInput.value;
+  }
   let longitude;
   let latitude;
 
-  const response = await fetch(CityInfoURL + `?name=${UserCity}&count=1`);
+  if (!userCity) {
+    return;
+  }
+
+  const response = await fetch(CityInfoURL + `?name=${userCity}&count=1`);
   let data = await response.json();
   data = data.results[0];
 
@@ -37,48 +43,96 @@ let getCityData = async function () {
       data2.current.apparent_temperature > 22 &&
       data2.current.wind_speed_10m <= 15
     ) {
-      MainDiv.setAttribute("style", "background-color: #f5f4e0;");
-
+      MainDiv.classList.remove("bg-danger-subtle");
+      MainDiv.classList.add("bg-warning-subtle");
       bgImageDiv.innerHTML = `
-            <span><b>City:</b> ${UserCity}</span>
-            <br>
-            <span><b>temperature:</b> ${data2.current.apparent_temperature} C</span>
-            <br>
-            <span> <b>Wind speed: </b> ${data2.current.wind_speed_10m} K/m</span>
-
-            <img src="images/yes.png" class="img-fluid" alt="">`;
+      <span><b>City:</b> ${userCity}</span>
+      <br>
+      <span ><b>temperature:</b> ${data2.current.apparent_temperature} C</span>
+      <br>
+      <span> <b>Wind speed: </b> ${data2.current.wind_speed_10m} Km/h</span>
+      
+      <img src="images/yes.png" class="img-fluid" alt="">`;
     } else {
-      MainDiv.setAttribute("style", "background-color: #f2e1c9;");
+      MainDiv.classList.add("bg-danger-subtle");
+      MainDiv.classList.remove("bg-warning-subtle");
       bgImageDiv.innerHTML = `
-            <span><b>City:</b> ${UserCity}</span>
-            <br>
-            <span><b>temperature:</b> ${data2.current.apparent_temperature} C</span>
-            <br>
-            <span> <b>Wind speed: </b> ${data2.current.wind_speed_10m} K/m</span>
-
-            <img src="images/no.png" class="img-fluid" alt="">`;
+      <span><b>City:</b> ${userCity}</span>
+      <br>
+      <span><b>temperature:</b> ${data2.current.apparent_temperature} C</span>
+      <br>
+      <span> <b>Wind speed: </b> ${data2.current.wind_speed_10m} Km/h</span>
+      
+      <img src="images/no.png" class="img-fluid" alt="">`;
     }
   } catch (error) {
     console.error("خطا در پردازش شهر ", error);
     bgImageDiv.innerHTML = `<span> خطا در پردازش شهر! لطفا مجدد تلاش کنید</span>`;
   }
 };
-citySelectForm.addEventListener("submit", (event) => {
+
+citySelectForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  getCityData();
+  await getCityData();
+  setCookie("currentCity", userCity);
   myModalAlternative.hide();
 });
 
-document.getElementById("theme_change").onclick = function () {
-  if ((document.body.style.backgroundColor = "#000")) {
-    document.body.style.backgroundColor = "#f5deb3";
-    document.getElementsByTagName("a")[0].style.color = "#000";
-    document.getElementsByTagName("a")[0].style.borderColor = "#000";
-    document.getElementById("theme_change").innerText = "Light Theme";
-  } else if ((document.body.style.backgroundColor = "#f5deb3")) {
-    document.body.style.backgroundColor = "#000";
-    document.getElementsByTagName("a")[0].style.color = "#f5deb3";
-    document.getElementsByTagName("a")[0].style.borderColor = "#f5deb3";
-    document.getElementById("theme_change").innerText = "Dark Theme";
+const theme = document.querySelector("#theme_change");
+theme.addEventListener("click", () => {
+  const htmlElement = document.documentElement;
+  const currentTheme = htmlElement.getAttribute("data-bs-theme");
+
+  if (currentTheme === "dark") {
+    htmlElement.setAttribute("data-bs-theme", "light");
+    theme.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M2.02911 12.42C2.38911 17.57 6.75911 21.76 11.9891 21.99C15.6791 22.15 18.9791 20.43 20.9591 17.72C21.7791 16.61 21.3391 15.87 19.9691 16.12C19.2991 16.24 18.6091 16.29 17.8891 16.26C12.9991 16.06 8.99911 11.97 8.97911 7.13996C8.96911 5.83996 9.23911 4.60996 9.72911 3.48996C10.2691 2.24996 9.61911 1.65996 8.36911 2.18996C4.40911 3.85996 1.69911 7.84996 2.02911 12.42Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  } else {
+    htmlElement.setAttribute("data-bs-theme", "dark");
+    theme.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 18.5C15.5899 18.5 18.5 15.5899 18.5 12C18.5 8.41015 15.5899 5.5 12 5.5C8.41015 5.5 5.5 8.41015 5.5 12C5.5 15.5899 8.41015 18.5 12 18.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.14 19.14L19.01 19.01M19.01 4.99L19.14 4.86L19.01 4.99ZM4.86 19.14L4.99 19.01L4.86 19.14ZM12 2.08V2V2.08ZM12 22V21.92V22ZM2.08 12H2H2.08ZM22 12H21.92H22ZM4.99 4.99L4.86 4.86L4.99 4.99Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   }
-};
+});
+
+function setCookie(name, value, expires, path) {
+  value = escape(value);
+
+  if (!expires) {
+    let now = new Date();
+    now.setMonth(now.getMonth() + 1);
+    expires = now.toUTCString();
+  }
+  if (path) {
+    path = ";path=" + path;
+  }
+
+  document.cookie = name + "=" + value + ";expires=" + expires + path;
+  console.log(document.cookie);
+}
+
+function getCookie(name) {
+  let value = document.cookie;
+  let cookieStartsAt = value.indexOf(" " + name + "=");
+  if (cookieStartsAt == -1) {
+    cookieStartsAt = value.indexOf(name + "=");
+  }
+  if (cookieStartsAt == -1) {
+    value = null;
+    // console.log("cookie not found");
+  } else {
+    cookieStartsAt = value.indexOf("=", cookieStartsAt) + 1;
+    let cookieEndsAt = value.indexOf(";", cookieStartsAt);
+    if (cookieEndsAt == -1) {
+      cookieEndsAt = value.length;
+    }
+    value = unescape(value.substring(cookieStartsAt, cookieEndsAt));
+  }
+  console.log(value);
+  return value;
+}
+
+window.addEventListener("load", async () => {
+  const theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+  await document.documentElement.setAttribute("data-bs-theme", theme);
+  getCityData();
+});

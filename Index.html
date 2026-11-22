@@ -12,7 +12,10 @@
   </head>
 
   <body>
-    <nav class="navbar bg-light navbar-expand-md sticky-top">
+    <nav
+      class="navbar bg-light navbar-expand-md sticky-top"
+      data-bs-theme="light"
+    >
       <div class="container-fluid">
         <a
           class="navbar-brand position-absolute start-50 translate-middle-x"
@@ -20,6 +23,11 @@
         >
           <img src="images/Untitled-1.png" alt="" width="200" />
         </a>
+        <div id="buttons">
+          <button href="#" id="theme_change" class="btn btn-primary">
+            Change color
+          </button>
+        </div>
 
         <button
           class="navbar-toggler"
@@ -32,12 +40,11 @@
         >
           <span class="navbar-toggler-icon"></span>
         </button>
-        
 
         <div id="ourNavbar" class="collapse navbar-collapse">
           <button
             type="button"
-            class="btn btn-secondary mt"
+            class="btn btn-secondary mt ms-auto"
             data-bs-toggle="modal"
             data-bs-target="#SelectModal"
           >
@@ -47,6 +54,12 @@
       </div>
     </nav>
 
+    <div
+      id="MainImage"
+      class="d-flex justify-content-center align-items-center vh-100"
+    >
+      <div class="p-3 text-center" style="width: 400px" id="bgImage"></div>
+    </div>
     <!-- Modal -->
     <div
       class="modal fade"
@@ -70,12 +83,8 @@
           </div>
           <form id="citySelectForm">
             <div class="modal-body">
-              <select
-                class="form-select"
-                id="userChoosen"
-                aria-label="Default select example"
-              >
-                <option disabled selected>
+              <select class="form-select" id="userChoosen" required>
+                <option disabled selected value="">
                   Select a city from the menu...
                 </option>
                 <option value="Tehran">Tehran - تهران</option>
@@ -92,13 +101,6 @@
           </form>
         </div>
       </div>
-    </div>
-
-    <div
-      id="MainImage"
-      class="d-flex justify-content-center align-items-center vh-100"
-    >
-      <div class="p-3 text-center" style="width: 400px" id="bgImage"></div>
     </div>
 
     <script type="module" src="main.js"></script>
