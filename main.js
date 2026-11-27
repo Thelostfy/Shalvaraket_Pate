@@ -1,5 +1,4 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import * as bootstrap from "bootstrap";
 
 let userInput = document.querySelector("#userChoosen");
@@ -13,14 +12,15 @@ const forecast = "https://api.open-meteo.com/v1/forecast";
 
 let getCityData = async function () {
   let currentCity = getCookie("currentCity");
-  if (currentCity && currentCity !== "null") {
+  let longitude;
+  let latitude;
+
+  if (!userInput.value) {
     userCity = currentCity;
-    userInput.value = currentCity;
+    userInput.value = userCity;
   } else {
     userCity = userInput.value;
   }
-  let longitude;
-  let latitude;
 
   if (!userCity) {
     return;
@@ -105,7 +105,6 @@ function setCookie(name, value, expires, path) {
   }
 
   document.cookie = name + "=" + value + ";expires=" + expires + path;
-  console.log(document.cookie);
 }
 
 function getCookie(name) {
@@ -116,7 +115,6 @@ function getCookie(name) {
   }
   if (cookieStartsAt == -1) {
     value = null;
-    // console.log("cookie not found");
   } else {
     cookieStartsAt = value.indexOf("=", cookieStartsAt) + 1;
     let cookieEndsAt = value.indexOf(";", cookieStartsAt);
@@ -125,7 +123,6 @@ function getCookie(name) {
     }
     value = unescape(value.substring(cookieStartsAt, cookieEndsAt));
   }
-  console.log(value);
   return value;
 }
 
