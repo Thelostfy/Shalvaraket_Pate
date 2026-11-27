@@ -11,7 +11,7 @@
       class="navbar bg-light navbar-expand-md sticky-top"
       data-bs-theme="light"
     >
-      <div class="container-fluid">
+      <div class="container-fluid position-relative">
         <a
           class="navbar-brand position-absolute start-50 translate-middle-x"
           href="#"
@@ -23,7 +23,7 @@
         </div>
 
         <button
-          class="navbar-toggler"
+          class="navbar-toggler ms-auto"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#ourNavbar"
@@ -34,15 +34,20 @@
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div id="ourNavbar" class="collapse navbar-collapse">
-          <button
-            type="button"
-            class="btn btn-secondary mt ms-auto"
-            data-bs-toggle="modal"
-            data-bs-target="#SelectModal"
+          <div
+            id="ourNavbar"
+            class="collapse position-absolute end-0 top-100"
+            style="z-index: 1020"
           >
-            Choose your city
-          </button>
+            <button
+              type="button"
+              class="btn btn-secondary mt-2"
+              data-bs-toggle="modal"
+              data-bs-target="#SelectModal"
+            >
+              Choose your city
+            </button>
+          </div>
         </div>
       </div>
     </nav>
@@ -87,7 +92,9 @@
                 <option value="Kashan">Kashan - کاشان</option>
                 <option value="Pardis">pardis - پردیس</option>
                 <option value="kerman">kerman - کرمان</option>
+                <option value="Berlin">Berlin - برلین</option>
                 <option value="shiraz">shiraz - شیراز</option>
+
               </select>
             </div>
             <div class="modal-footer">
