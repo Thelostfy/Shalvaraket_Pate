@@ -11,37 +11,38 @@
       class="navbar bg-light navbar-expand-md sticky-top"
       data-bs-theme="light"
     >
-      <div class="container-fluid position-relative">
+      <div class="container-fluid">
         <a
           class="navbar-brand position-absolute start-50 translate-middle-x"
           href="#"
         >
           <img src="images/Untitled-1.png" alt="" width="200" />
         </a>
+
         <div id="buttons">
           <button href="#" id="theme_change" class="btn btn-primary"></button>
         </div>
 
-        <button
-          class="navbar-toggler ms-auto"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#ourNavbar"
-          aria-controls="ourNavbar"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span class="navbar-toggler-icon"></span>
-        </button>
+        <div class="position-relative ms-auto d-md-none">
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#ourNavbar"
+            aria-controls="ourNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
 
           <div
             id="ourNavbar"
-            class="collapse position-absolute end-0 top-100"
-            style="z-index: 1020"
+            class="collapse position-absolute top-100 end-0 mt-2 z-3 text-nowrap"
           >
             <button
               type="button"
-              class="btn btn-secondary mt-2"
+              class="btn btn-secondary mt ms-auto"
               data-bs-toggle="modal"
               data-bs-target="#SelectModal"
             >
@@ -49,6 +50,15 @@
             </button>
           </div>
         </div>
+
+        <button
+          type="button"
+          class="btn btn-secondary mt ms-auto d-none d-md-block"
+          data-bs-toggle="modal"
+          data-bs-target="#SelectModal"
+        >
+          Choose your city
+        </button>
       </div>
     </nav>
 
@@ -92,9 +102,9 @@
                 <option value="Kashan">Kashan - کاشان</option>
                 <option value="Pardis">pardis - پردیس</option>
                 <option value="kerman">kerman - کرمان</option>
-                <option value="Berlin">Berlin - برلین</option>
+                <option value="berlin">Berlin - برلین</option>
+                <option value="lorestan">Lorestan - لرستان</option>
                 <option value="shiraz">shiraz - شیراز</option>
-
               </select>
             </div>
             <div class="modal-footer">
